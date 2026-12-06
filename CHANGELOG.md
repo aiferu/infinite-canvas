@@ -4,6 +4,8 @@
 
 + [新增] MiniMax 官方等渠道支持 H3 Image 生图与参考图编辑
 + [修复] 修复 TokenDance 生图参考图传参和 Base64 图片格式识别
++ [修复] 修复 OpenAI 协议 GPT Image 多参考图的 multipart 参数格式
++ [新增] 提供独立 Windows 桌面修复版的构建与安装流程
 
 ## v0.8.5 - 2026-12-02
 

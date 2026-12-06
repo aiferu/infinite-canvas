@@ -1,0 +1,60 @@
+{
+    "name": "infinite-canvas-gpt-image-fix",
+    "version": "0.8.5-gpt-image-fix.1",
+    "private": true,
+    "description": "无限画布 GPT Image 多参考图修复版",
+    "author": "Infinite Canvas contributors",
+    "license": "AGPL-3.0",
+    "main": "main.cjs",
+    "scripts": {
+        "dist:win": "node build.mjs"
+    },
+    "devDependencies": {
+        "electron": "45.6.1",
+        "electron-builder": "26.18.0"
+    },
+    "build": {
+        "appId": "com.infinitecanvas.local.gptimagefix",
+        "productName": "Infinite Canvas GPT Image Fix",
+        "directories": {
+            "output": "dist",
+            "buildResources": ".build"
+        },
+        "files": [
+            "main.cjs",
+            "package.json"
+        ],
+        "extraResources": [
+            {
+                "from": ".stage",
+                "to": "."
+            }
+        ],
+        "win": {
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": ".build/icon.ico",
+            "artifactName": "InfiniteCanvas-${version}-win-x64-setup.${ext}"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowElevation": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "runAfterFinish": false,
+            "deleteAppDataOnUninstall": false,
+            "installerLanguages": [
+                "zh_CN",
+                "en_US"
+            ],
+            "language": "2052"
+        }
+    }
+}

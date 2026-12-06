@@ -862,7 +862,8 @@ async function requestImageEditSingle(config: AiConfig, prompt: string, referenc
         formData.set("partial_images", String(params.streamPartialImages));
     }
     const files = await Promise.all(references.map(async (image) => dataUrlToFile({ ...image, dataUrl: await imageToDataUrl(image) })));
-    files.forEach((file) => formData.append("image", file));
+    const imageField = files.length > 1 && channelProtocolForConfig(config) === "openai" && config.model.trim().toLowerCase().startsWith("gpt-image-") ? "image[]" : "image";
+    files.forEach((file) => formData.append(imageField, file));
 
     const directProvider = !usesAccountProxy(config) ? directAIProviderForConfig(config) : null;
     if (directProvider) {
@@ -1266,7 +1267,8 @@ async function createCanvasImageTaskRequest(config: AiConfig & { seedIndex?: num
         if (params.size) formData.set("size", params.size);
         if (config.imageOutputFormat) formData.set("output_format", config.imageOutputFormat);
         const files = await Promise.all(references.map(async (image) => dataUrlToFile({ ...image, dataUrl: await imageToDataUrl(image) })));
-        files.forEach((file) => formData.append("image", file));
+        const imageField = files.length > 1 && channelProtocolForConfig(config) === "openai" && config.model.trim().toLowerCase().startsWith("gpt-image-") ? "image[]" : "image";
+        files.forEach((file) => formData.append(imageField, file));
         return { method: "POST", headers: tokenHeaders, body: formData };
     }
     if (isAgnesImageModel(config.model)) {
